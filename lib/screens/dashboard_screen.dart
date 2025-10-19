@@ -20,7 +20,8 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingObserver {
+class _DashboardScreenState extends State<DashboardScreen>
+    with WidgetsBindingObserver {
   int _selectedIndex = 0;
 
   @override
@@ -76,7 +77,8 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Beranda'),
           BottomNavigationBarItem(icon: Icon(Icons.history), label: 'Riwayat'),
-          BottomNavigationBarItem(icon: Icon(Icons.calendar_today), label: 'Kalender'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.calendar_today), label: 'Kalender'),
           BottomNavigationBarItem(icon: Icon(Icons.schedule), label: 'Jadwal'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
         ],
@@ -112,13 +114,21 @@ class _DashboardPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Selamat Datang,', style: TextStyle(fontSize: 14, color: Colors.grey)),
+                          const Text('Selamat Datang,',
+                              style:
+                                  TextStyle(fontSize: 14, color: Colors.grey)),
                           const SizedBox(height: 4),
                           Text(user?.name ?? 'User',
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                              style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primary)),
                           if (user?.rtRw != null)
-                            Text(user!.rtRw!,
-                                style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                            Text(
+                              '${user!.rtRw!}',
+                              style: const TextStyle(
+                                  fontSize: 12, color: Colors.grey),
+                            ),
                         ],
                       ),
                     ),
@@ -129,7 +139,8 @@ class _DashboardPage extends StatelessWidget {
                         color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.person, color: Colors.white, size: 30),
+                      child: const Icon(Icons.person,
+                          color: Colors.white, size: 30),
                     ),
                   ],
                 ),
@@ -142,20 +153,24 @@ class _DashboardPage extends StatelessWidget {
                       return const LoadingWidget(message: 'Memuat data...');
                     }
                     if (paymentProvider.error != null) {
-                      return _buildErrorCard(paymentProvider.error!, () => paymentProvider.refreshData());
+                      return _buildErrorCard(paymentProvider.error!,
+                          () => paymentProvider.refreshData());
                     }
                     final currentBill = paymentProvider.currentBill;
                     final currentPeriod = paymentProvider.currentPeriod;
                     if (currentPeriod == null) {
                       return _buildInfoCard('Belum ada periode tagihan aktif');
                     }
-                    return _buildCurrentBillCard(context, currentBill, currentPeriod);
+                    return _buildCurrentBillCard(
+                        context, currentBill, currentPeriod);
                   },
                 ),
                 const SizedBox(height: 30),
 
                 // Quick Actions
-                const Text('Menu Utama', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                const Text('Menu Utama',
+                    style:
+                        TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 16),
                 Row(
                   children: [
@@ -166,8 +181,12 @@ class _DashboardPage extends StatelessWidget {
                         Icons.history,
                         AppColors.secondary,
                         () {
-                          (context.findAncestorStateOfType<_DashboardScreenState>())?.setState(() {
-                            (context.findAncestorStateOfType<_DashboardScreenState>())!._selectedIndex = 1;
+                          (context.findAncestorStateOfType<
+                                  _DashboardScreenState>())
+                              ?.setState(() {
+                            (context.findAncestorStateOfType<
+                                    _DashboardScreenState>())!
+                                ._selectedIndex = 1;
                           });
                         },
                       ),
@@ -180,8 +199,12 @@ class _DashboardPage extends StatelessWidget {
                         Icons.calendar_today,
                         AppColors.primary,
                         () {
-                          (context.findAncestorStateOfType<_DashboardScreenState>())?.setState(() {
-                            (context.findAncestorStateOfType<_DashboardScreenState>())!._selectedIndex = 2;
+                          (context.findAncestorStateOfType<
+                                  _DashboardScreenState>())
+                              ?.setState(() {
+                            (context.findAncestorStateOfType<
+                                    _DashboardScreenState>())!
+                                ._selectedIndex = 2;
                           });
                         },
                       ),
@@ -198,8 +221,12 @@ class _DashboardPage extends StatelessWidget {
                         Icons.schedule,
                         Colors.orange,
                         () {
-                          (context.findAncestorStateOfType<_DashboardScreenState>())?.setState(() {
-                            (context.findAncestorStateOfType<_DashboardScreenState>())!._selectedIndex = 3;
+                          (context.findAncestorStateOfType<
+                                  _DashboardScreenState>())
+                              ?.setState(() {
+                            (context.findAncestorStateOfType<
+                                    _DashboardScreenState>())!
+                                ._selectedIndex = 3;
                           });
                         },
                       ),
@@ -227,7 +254,8 @@ class _DashboardPage extends StatelessWidget {
   }
 
   // ================== HELPER WIDGETS ==================
-  Widget _buildCurrentBillCard(BuildContext context, Payment? payment, BillingPeriod period) {
+  Widget _buildCurrentBillCard(
+      BuildContext context, Payment? payment, BillingPeriod period) {
     if (payment == null) {
       return _buildNewPaymentCard(context, period);
     }
@@ -252,7 +280,8 @@ class _DashboardPage extends StatelessWidget {
       statusText = 'Pembayaran Ditolak';
       actionText = 'Upload Ulang';
       onAction = () {
-        Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PaymentScreen()));
+        Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => const PaymentScreen()));
       };
     } else {
       final isOverdue = period.dueDate.isBefore(DateTime.now());
@@ -260,7 +289,8 @@ class _DashboardPage extends StatelessWidget {
       statusText = isOverdue ? 'Pembayaran Terlambat' : 'Belum Dibayar';
       actionText = 'Bayar Sekarang';
       onAction = () {
-        Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PaymentScreen()));
+        Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => const PaymentScreen()));
       };
     }
 
@@ -274,51 +304,85 @@ class _DashboardPage extends StatelessWidget {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), spreadRadius: 1, blurRadius: 10, offset: const Offset(0, 3))],
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              spreadRadius: 1,
+              blurRadius: 10,
+              offset: const Offset(0, 3))
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Expanded(
-              child: Text(statusText, style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w500)),
+              child: Text(statusText,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500)),
             ),
             if (payment.isVerified)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(color: Colors.white.withOpacity(0.2), borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(12)),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.check_circle, color: Colors.white, size: 16),
                     SizedBox(width: 4),
-                    Text('LUNAS', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+                    Text('LUNAS',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold)),
                   ],
                 ),
               ),
           ]),
           const SizedBox(height: 8),
-          Text(period.periodName, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+          Text(period.periodName,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Jumlah Tagihan', style: TextStyle(color: Colors.white70, fontSize: 12)),
-              Text(Helpers.formatCurrency(payment.amount), style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+              const Text('Jumlah Tagihan',
+                  style: TextStyle(color: Colors.white70, fontSize: 12)),
+              Text(Helpers.formatCurrency(payment.amount),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold)),
             ]),
             if (payment.paymentDate != null)
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                const Text('Tgl Bayar', style: TextStyle(color: Colors.white70, fontSize: 12)),
-                Text(Helpers.formatDate(payment.paymentDate!), style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
+                const Text('Tgl Bayar',
+                    style: TextStyle(color: Colors.white70, fontSize: 12)),
+                Text(Helpers.formatDate(payment.paymentDate!),
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600)),
               ]),
           ]),
           const SizedBox(height: 12),
-          Text('Jatuh tempo: ${Helpers.formatDate(period.dueDate)}', style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          Text('Jatuh tempo: ${Helpers.formatDate(period.dueDate)}',
+              style: const TextStyle(color: Colors.white70, fontSize: 12)),
           if (payment.notes != null && payment.notes!.isNotEmpty) ...[
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(color: Colors.white.withOpacity(0.2), borderRadius: BorderRadius.circular(6)),
-              child: Text('Catatan: ${payment.notes!}', style: const TextStyle(color: Colors.white, fontSize: 12)),
+              decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(6)),
+              child: Text('Catatan: ${payment.notes!}',
+                  style: const TextStyle(color: Colors.white, fontSize: 12)),
             ),
           ],
           if (onAction != null) ...[
@@ -330,9 +394,11 @@ class _DashboardPage extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: cardColor,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8)),
                 ),
-                child: Text(actionText, style: const TextStyle(fontWeight: FontWeight.w600)),
+                child: Text(actionText,
+                    style: const TextStyle(fontWeight: FontWeight.w600)),
               ),
             ),
           ],
@@ -349,30 +415,59 @@ class _DashboardPage extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(colors: [cardColor, cardColor.withOpacity(0.8)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        gradient: LinearGradient(
+            colors: [cardColor, cardColor.withOpacity(0.8)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight),
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), spreadRadius: 1, blurRadius: 10, offset: const Offset(0, 3))],
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              spreadRadius: 1,
+              blurRadius: 10,
+              offset: const Offset(0, 3))
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(isOverdue ? 'Pembayaran Terlambat!' : 'Tagihan Baru', style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w500)),
+          Text(isOverdue ? 'Pembayaran Terlambat!' : 'Tagihan Baru',
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500)),
           const SizedBox(height: 8),
-          Text(period.periodName, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+          Text(period.periodName,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
-          Text('Jumlah Tagihan: ${Helpers.formatCurrency(period.amount)}', style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+          Text('Jumlah Tagihan: ${Helpers.formatCurrency(period.amount)}',
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
-          Text('Jatuh tempo: ${Helpers.formatDate(period.dueDate)}', style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          Text('Jatuh tempo: ${Helpers.formatDate(period.dueDate)}',
+              style: const TextStyle(color: Colors.white70, fontSize: 12)),
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
               onPressed: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PaymentScreen()))
+                Navigator.of(context)
+                    .push(MaterialPageRoute(
+                        builder: (_) => const PaymentScreen()))
                     .then((_) => context.read<PaymentProvider>().refreshData());
               },
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: cardColor, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
-              child: const Text('Bayar Sekarang', style: TextStyle(fontWeight: FontWeight.w600)),
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: cardColor,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8))),
+              child: const Text('Bayar Sekarang',
+                  style: TextStyle(fontWeight: FontWeight.w600)),
             ),
           ),
         ],
@@ -393,9 +488,14 @@ class _DashboardPage extends StatelessWidget {
         children: [
           Icon(Icons.error_outline, size: 48, color: Colors.red.shade400),
           const SizedBox(height: 12),
-          Text(message, style: TextStyle(color: Colors.red.shade700, fontSize: 16), textAlign: TextAlign.center),
+          Text(message,
+              style: TextStyle(color: Colors.red.shade700, fontSize: 16),
+              textAlign: TextAlign.center),
           const SizedBox(height: 16),
-          ElevatedButton(onPressed: onRetry, style: ElevatedButton.styleFrom(backgroundColor: AppColors.error), child: const Text('Coba Lagi')),
+          ElevatedButton(
+              onPressed: onRetry,
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+              child: const Text('Coba Lagi')),
         ],
       ),
     );
@@ -414,28 +514,45 @@ class _DashboardPage extends StatelessWidget {
         children: [
           Icon(Icons.info_outline, size: 48, color: Colors.grey.shade400),
           const SizedBox(height: 12),
-          Text(message, style: TextStyle(color: Colors.grey.shade600, fontSize: 16), textAlign: TextAlign.center),
+          Text(message,
+              style: TextStyle(color: Colors.grey.shade600, fontSize: 16),
+              textAlign: TextAlign.center),
         ],
       ),
     );
   }
 
-  Widget _buildMenuCard(BuildContext context, String title, IconData icon, Color color, VoidCallback onTap) {
+  Widget _buildMenuCard(BuildContext context, String title, IconData icon,
+      Color color, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 8, offset: const Offset(0, 2))]),
+        decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                  color: Colors.grey.withOpacity(0.1),
+                  spreadRadius: 1,
+                  blurRadius: 8,
+                  offset: const Offset(0, 2))
+            ]),
         child: Column(
           children: [
             Container(
               width: 50,
               height: 50,
-              decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(
+                  color: color.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(12)),
               child: Icon(icon, color: color, size: 28),
             ),
             const SizedBox(height: 12),
-            Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600), textAlign: TextAlign.center),
+            Text(title,
+                style:
+                    const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                textAlign: TextAlign.center),
           ],
         ),
       ),
@@ -454,7 +571,9 @@ class _DashboardPage extends StatelessWidget {
             '• Layanan Pelanggan: 0800-XXXX-XXXX',
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Tutup')),
+            TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text('Tutup')),
           ],
         );
       },

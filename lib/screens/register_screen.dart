@@ -4,7 +4,6 @@ import '../providers/auth_provider.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/custom_text_field.dart';
 import '../utils/constants.dart';
-import 'dashboard_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({Key? key}) : super(key: key);
@@ -37,6 +36,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
+  // Widget untuk label dengan tanda bintang merah
+  Widget _buildRequiredLabel(String text) {
+    return RichText(
+      text: TextSpan(
+        text: text,
+        style: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          color: Colors.black87,
+        ),
+        children: const [
+          TextSpan(
+            text: ' *',
+            style: TextStyle(
+              color: Colors.red,
+              fontSize: 14,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -46,23 +68,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
       email: _emailController.text.trim(),
       password: _passwordController.text,
       passwordConfirmation: _confirmPasswordController.text,
-      phone: _phoneController.text.trim().isEmpty
-          ? null
-          : _phoneController.text.trim(),
-      address: _addressController.text.trim().isEmpty
-          ? null
-          : _addressController.text.trim(),
-      rtRw: _rtRwController.text.trim().isEmpty
-          ? null
-          : _rtRwController.text.trim(),
+      phone: _phoneController.text.trim(),
+      address: _addressController.text.trim(),
+      rtRw: _rtRwController.text.trim(),
     );
 
     if (!mounted) return;
 
     if (error == null) {
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const DashboardScreen()),
+      // Tampilkan pesan sukses
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Registrasi berhasil! Silakan login.'),
+          backgroundColor: Colors.green,
+          duration: Duration(seconds: 2),
+        ),
       );
+      
+      // Kembali ke halaman login
+      Navigator.of(context).pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -118,6 +142,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     label: AppStrings.name,
                     hint: 'Masukkan nama lengkap',
                     controller: _nameController,
+                    labelWidget: _buildRequiredLabel(AppStrings.name),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Nama tidak boleh kosong';
@@ -131,6 +156,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     hint: 'Masukkan email',
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
+                    labelWidget: _buildRequiredLabel(AppStrings.email),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Email tidak boleh kosong';
@@ -145,22 +171,43 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: 20),
                   CustomTextField(
                     label: AppStrings.phone,
-                    hint: 'Masukkan nomor telepon (opsional)',
+                    hint: 'Masukkan nomor telepon',
                     controller: _phoneController,
                     keyboardType: TextInputType.phone,
+                    labelWidget: _buildRequiredLabel(AppStrings.phone),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Nomor telepon tidak boleh kosong';
+                      }
+                      return null;
+                    },
                   ),
                   const SizedBox(height: 20),
                   CustomTextField(
                     label: AppStrings.address,
-                    hint: 'Masukkan alamat lengkap (opsional)',
+                    hint: 'Masukkan alamat lengkap',
                     controller: _addressController,
                     maxLines: 3,
+                    labelWidget: _buildRequiredLabel(AppStrings.address),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Alamat tidak boleh kosong';
+                      }
+                      return null;
+                    },
                   ),
                   const SizedBox(height: 20),
                   CustomTextField(
                     label: AppStrings.rtRw,
-                    hint: 'Contoh: RT 01/RW 02 (opsional)',
+                    hint: 'Contoh: RT 01/RW 02',
                     controller: _rtRwController,
+                    labelWidget: _buildRequiredLabel(AppStrings.rtRw),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'RT/RW tidak boleh kosong';
+                      }
+                      return null;
+                    },
                   ),
                   const SizedBox(height: 30),
                   const Text(
@@ -177,6 +224,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     hint: 'Masukkan password',
                     controller: _passwordController,
                     obscureText: _obscurePassword,
+                    labelWidget: _buildRequiredLabel(AppStrings.password),
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscurePassword
@@ -206,6 +254,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     hint: 'Masukkan ulang password',
                     controller: _confirmPasswordController,
                     obscureText: _obscureConfirmPassword,
+                    labelWidget: _buildRequiredLabel('Konfirmasi Password'),
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscureConfirmPassword

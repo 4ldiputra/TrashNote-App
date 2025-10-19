@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import '../utils/constants.dart';
 
 class CustomTextField extends StatelessWidget {
-  final String label;
+  final String? label;
+  final Widget? labelWidget;
   final String? hint;
   final TextEditingController? controller;
   final bool obscureText;
@@ -15,7 +16,8 @@ class CustomTextField extends StatelessWidget {
 
   const CustomTextField({
     Key? key,
-    required this.label,
+    this.label,
+    this.labelWidget,
     this.hint,
     this.controller,
     this.obscureText = false,
@@ -32,8 +34,9 @@ class CustomTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
+        // Gunakan labelWidget jika ada, jika tidak gunakan label text biasa
+        labelWidget ?? Text(
+          label ?? '',
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
